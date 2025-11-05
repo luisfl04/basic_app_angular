@@ -230,9 +230,27 @@
           <clipPath id="a"><path fill="#fff" d="M0 0h982v239H0z" /></clipPath>
         </defs>
       </svg>
-      <h1>Hello, {{ title() }}</h1>
-      <p>Congratulations! Your app is running. 🎉</p>
+      <button (click)="mudar_conteudo($event)">
+        <h1>Hello, {{ conteudo_dinamico() }}</h1>
+      </button>
+      
+      <p>
+        @if(conteudo_dinamico().length > 2) {
+          conteúdo com mais de dois caracteres.
+        }
+        @else{
+          Conteúdo com menos de dois caracteres
+        }
+      </p>
     </div>
+    <div>
+      @for(e of getValues(); track e){
+        <p>{{e}}</p>
+      }
+    </div>
+
+
+
     <div class="divider" role="separator" aria-label="Divider"></div>
     <div class="right-side">
       <div class="pill-group">
