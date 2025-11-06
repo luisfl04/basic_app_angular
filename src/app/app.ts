@@ -1,29 +1,53 @@
-import { Component, signal, inject } from '@angular/core';
+import { Component, signal, OnInit } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { HandlingStringService } from './services/handling_string_service';
+import {NgClass} from '@angular/common';
+import { NgStyle } from '@angular/common';
+import { NgIf } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { NgFor } from '@angular/common';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [
+    NgClass,
+    RouterOutlet,
+    NgStyle,
+    NgIf,
+    FormsModule,
+    NgFor
+  ],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
 export class App {
+  state = signal(true);
+  mostrarCoresEscuras = false;
 
-  protected readonly title = signal('first-app');
-  private handling_string = inject(HandlingStringService);
-
-  conteudo_dinamico = signal("c");
-
-  valores: number[] = [1,2,3] 
-  
-  getValues(){
-    return this.valores;
+  constructor(){
+    this.setStylesOfTitle();
   }
 
-  mudar_conteudo() {
-    const upper_string = this.handling_string.toUppercaseString(this.conteudo_dinamico()) 
-    this.conteudo_dinamico.set(upper_string);
+  stylesOfTitle: Record<string, string> = {}
+
+  toggleState(){  
+    if(this.state() == true){
+      this.state.set(false);
+      this.setStylesOfTitle();
+    }
+    else{
+      this.state.set(true)
+      this.setStylesOfTitle();
+    }
+      
   }
+
+  setStylesOfTitle(){
+    this.stylesOfTitle = {
+      'font-size': this.state() ? '20px' : '10px',
+      'color': this.state() ? 'blue': 'red',
+    }
+  }
+
+  cores: string[] = ["Preto", "Cinza", "Amarelo", "Azul"]
 
 }
